@@ -56,6 +56,8 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--spec-augment", action=argparse.BooleanOptionalAction, default=None)
+    p.add_argument("--silence-zero-prob", type=float, default=0.0,
+                   help="fraction of training silence clips left exactly zero (val/test silence is all zeros)")
     p.add_argument("--out", default="results")
     p.add_argument("--ckpt-dir", default="checkpoints")
     a = p.parse_args()
@@ -69,7 +71,8 @@ def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     os.makedirs(a.out, exist_ok=True); os.makedirs(a.ckpt_dir, exist_ok=True)
 
-    train_ds = KWSDataset(a.root, "train", spec_augment=spec_aug, seed=a.seed)
+    train_ds = KWSDataset(a.root, "train", spec_augment=spec_aug, seed=a.seed,
+                          silence_zero_prob=a.silence_zero_prob)
     val_ds = KWSDataset(a.root, "val", seed=a.seed)
     test_ds = KWSDataset(a.root, "test", seed=a.seed)
     kw = dict(num_workers=a.workers, pin_memory=device == "cuda", persistent_workers=a.workers > 0)
@@ -80,11 +83,12 @@ def main():
     model = build_model(a.model).to(device)
     n_params = count_params(model)
     print(f"{a.model}: {n_params:,} params | train {len(train_ds)} val {len(val_ds)} "
-          f"test {len(test_ds)} | epochs {epochs} batch {batch} specaug {spec_aug} | {device}")
+          f"test {len(test_ds)} | epochs {epochs} batch {batch} specaug {spec_aug} "
+          f"silence_zero_prob {a.silence_zero_prob} | {device}")
 
     opt, sched, sched_uses_metric = make_optim(a.model, model, epochs)
     crit = nn.CrossEntropyLoss(label_smoothing=0.1 if a.model == "kwt1" else 0.0)
-    tag = f"{a.model}_seed{a.seed}"
+    tag = f"{a.model}_seed{a.seed}" + ("_sz" if a.silence_zero_prob > 0 else "")
     ckpt_path = os.path.join(a.ckpt_dir, tag + ".pt")
     best_val, history, t0 = 0.0, [], time.time()
 
