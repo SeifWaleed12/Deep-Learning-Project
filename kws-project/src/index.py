@@ -14,6 +14,7 @@ from .labels import CLASS_TO_IDX, KEYWORDS, SILENCE, UNKNOWN
 
 
 def _read_list(path):
+    """Read one relative file path per line into a set."""
     with open(path) as f:
         return {line.strip() for line in f if line.strip()}
 

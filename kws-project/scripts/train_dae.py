@@ -21,6 +21,7 @@ from src.models import count_params
 
 
 def main():
+    """Train the autoencoder alone with mean squared error on normalized MFCCs."""
     p = argparse.ArgumentParser()
     p.add_argument("--root", default="data/speech_commands_v0.02")
     p.add_argument("--epochs", type=int, default=15)

@@ -32,6 +32,10 @@ RECIPES = {
 
 
 def make_optim(name, model, epochs):
+    """Optimizer and learning rate schedule from each paper.
+
+    Returns (optimizer, scheduler, step_with_val_acc).
+    """
     if name == "res8":      # SGD, momentum 0.9, lr 0.1 x0.1 on plateau, L2 1e-5
         opt = torch.optim.SGD(model.parameters(), lr=0.1, momentum=0.9, weight_decay=1e-5)
         sched = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode="max", factor=0.1, patience=2)
@@ -48,6 +52,7 @@ def make_optim(name, model, epochs):
 
 
 def main():
+    """Train one model, keep the epoch with the best validation accuracy, then test it once."""
     p = argparse.ArgumentParser()
     p.add_argument("--model", required=True, choices=list(RECIPES))
     p.add_argument("--root", default="data/speech_commands_v0.02")

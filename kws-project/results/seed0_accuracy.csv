@@ -1,0 +1,11 @@
+model,recipe,clean,known_20dB,known_10dB,known_5dB,known_0dB,new_20dB,new_10dB,new_5dB,new_0dB
+res8,original,96.32,94.89,92.88,89.69,80.71,95.11,93.41,90.26,82.65
+res8,original + separate autoencoder,95.25,93.00,88.97,84.25,74.10,91.71,88.28,83.98,74.63
+res8,noise-trained (26 epochs),95.54,95.29,93.92,92.02,88.85,94.60,93.31,91.61,87.95
+res8,noise-trained + joint autoencoder (26 epochs),95.01,95.29,93.68,91.78,87.83,94.56,92.92,90.86,86.64
+dscnn,original,93.92,92.04,87.97,83.18,71.38,92.64,89.67,85.88,76.25
+dscnn,original + separate autoencoder,91.84,88.85,82.39,75.65,65.59,85.00,78.48,72.50,61.31
+dscnn,noise-trained (20 epochs),90.47,91.92,90.18,87.42,81.24,91.20,89.36,86.68,80.91
+dscnn,noise-trained + joint autoencoder (20 epochs),91.53,92.68,91.02,88.89,84.25,90.63,87.75,84.51,78.44
+kwt1,original,97.14,95.99,92.94,88.89,78.50,96.26,93.84,91.26,86.05
+kwt1,original + separate autoencoder,96.40,94.07,89.98,84.92,77.33,92.47,88.73,84.14,76.27

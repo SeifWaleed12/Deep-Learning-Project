@@ -15,6 +15,7 @@ from .labels import NUM_CLASSES
 
 
 def count_params(model):
+    """Number of trainable parameters."""
     return sum(p.numel() for p in model.parameters() if p.requires_grad)
 
 
@@ -47,6 +48,8 @@ class ResBlock(nn.Module):
 
 
 class Res8(nn.Module):
+    """Paper 1: one convolution, average pooling, then 3 residual blocks (45 channels)."""
+
     def __init__(self, n=45, num_classes=NUM_CLASSES, n_feat=40):
         super().__init__()
         self.norm = InputNorm(n_feat)
@@ -79,6 +82,8 @@ class DSBlock(nn.Module):
 
 
 class DSCNN(nn.Module):
+    """Paper 2: one convolution, then 4 depthwise separable blocks (64 channels)."""
+
     def __init__(self, ch=64, n_blocks=4, num_classes=NUM_CLASSES, n_feat=40):
         super().__init__()
         self.norm = InputNorm(n_feat)
@@ -111,6 +116,8 @@ class KWTBlock(nn.Module):
 
 
 class KWT(nn.Module):
+    """Paper 3: each time frame is a token; the class token gives the prediction."""
+
     def __init__(self, dim=64, mlp_dim=256, heads=1, depth=12, n_feat=40,
                  n_frames=98, num_classes=NUM_CLASSES):
         super().__init__()
@@ -133,6 +140,7 @@ class KWT(nn.Module):
 
 
 def build_model(name):
+    """Create a model by name: "res8", "dscnn" or "kwt1"."""
     if name == "res8":
         return Res8()
     if name == "dscnn":

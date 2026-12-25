@@ -11,11 +11,14 @@ import torch.nn.functional as F
 
 
 def cbr(i, o, stride=1):
+    """Conv 3x3 -> batch norm -> ReLU."""
     return nn.Sequential(nn.Conv2d(i, o, 3, stride=stride, padding=1, bias=False),
                          nn.BatchNorm2d(o), nn.ReLU(inplace=True))
 
 
 class DenoisingAE(nn.Module):
+    """Small convolutional encoder-decoder with skip connections. Predicts a correction to the input."""
+
     def __init__(self, n_feat=40, ch=8):
         super().__init__()
         self.ch = ch
@@ -31,10 +34,12 @@ class DenoisingAE(nn.Module):
         nn.init.zeros_(self.out.bias)
 
     def set_stats(self, mean, std):
+        """Store the mean and standard deviation of each MFCC coefficient."""
         self.mean.copy_(mean.reshape(1, 1, -1, 1))
         self.std.copy_(std.reshape(1, 1, -1, 1))
 
     def normalize(self, x):
+        """Scale MFCCs to zero mean and unit variance per coefficient."""
         return (x - self.mean) / self.std
 
     def forward(self, x):
@@ -60,6 +65,7 @@ class DenoisedClassifier(nn.Module):
 
 
 def load_dae(path, device):
+    """Load a trained autoencoder from a checkpoint."""
     ck = torch.load(path, map_location=device, weights_only=True)
     dae = DenoisingAE(ch=ck["ch"]).to(device)
     dae.load_state_dict(ck["state_dict"])

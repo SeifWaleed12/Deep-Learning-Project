@@ -27,11 +27,13 @@ SEED0 = {
 
 
 def original(m, s):
+    """Job description for training with the original recipe."""
     return (m, "original", s, f"{m}_seed{s}_sz",
             ["src.train", "--model", m, "--seed", str(s), "--silence-zero-prob", "0.25"])
 
 
 def noisy(m, s, epochs):
+    """Job description for noise training."""
     return (m, "noise-trained", s, f"{m}_pairs_seed{s}",
             ["scripts.train_joint", "--model", m, "--no-dae", "--seed", str(s), "--epochs", str(epochs)])
 
@@ -43,6 +45,7 @@ for seed in (1, 2):
 
 
 def summary(out):
+    """Print and save the mean and standard deviation over the finished seeds."""
     runs = {k: [v] for k, v in SEED0.items()}
     for m, recipe, _, name, _ in JOBS:
         path = os.path.join(out, name + "_noise.json")
@@ -68,6 +71,7 @@ def summary(out):
 
 
 def main():
+    """Run all unfinished jobs, then print the summary."""
     p = argparse.ArgumentParser()
     p.add_argument("--root", default="data/speech_commands_v0.02")
     p.add_argument("--out", default="results")

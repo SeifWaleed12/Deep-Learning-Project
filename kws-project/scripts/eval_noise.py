@@ -22,6 +22,7 @@ from src.models import build_model, count_params
 
 
 def main():
+    """Test one checkpoint on clean audio and at every noise level, then save the accuracies."""
     p = argparse.ArgumentParser()
     p.add_argument("--ckpt", required=True)
     p.add_argument("--dae", default=None, help="optional DAE checkpoint placed before the classifier")
@@ -42,6 +43,7 @@ def main():
         params = count_params(model)
 
     def run(ds):
+        """Accuracy of the model on one test set."""
         return evaluate(model, DataLoader(ds, 256, num_workers=a.workers), device)["acc"]
 
     results = {"clean": run(KWSDataset(a.root, "test"))}

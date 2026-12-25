@@ -1,19 +1,22 @@
-"""Joint training: denoising autoencoder (DAE) + classifier, end to end.
+"""Noise training of a classifier, optionally together with a denoising autoencoder (DAE).
 
-Loss = CE(classifier(DAE(noisy)), label) + lam * MSE(DAE(noisy), clean)   (MSE in normalized MFCC space)
-The classification loss teaches the DAE to keep what the classifier needs (fixes the failure of
-the separately trained DAE). Both start from scratch; no earlier checkpoints are needed.
+--no-dae    our main contribution: the classifier alone, trained on clips mixed with noise at a
+            random SNR of 0-20 dB (10% of the clips stay clean)
+(default)   DAE and classifier trained together. This did not generalize to new noise:
+            see results/seed0_accuracy.csv
+            Loss = CE(classifier(DAE(noisy)), label) + lam * MSE(DAE(noisy), clean)
 
---no-dae trains the plain classifier on the SAME noisy/clean pairs (controlled baseline).
+The checkpoint with the best accuracy on noisy validation clips is kept.
 
-Outputs (compatible with scripts/eval_noise.py):
-  {ckpt-dir}/{model}_{tag}_seed{S}.pt          classifier  (model, state_dict)
-  {ckpt-dir}/dae_{model}_{tag}_seed{S}.pt      DAE         (ch, state_dict)       [joint only]
-  tag = "joint" or "pairs" (with --no-dae)
+Outputs, used by scripts/eval_noise.py:
+  {ckpt-dir}/{model}_{tag}_seed{S}.pt          classifier
+  {ckpt-dir}/dae_{model}_{tag}_seed{S}.pt      DAE (joint training only)
+  tag = "pairs" with --no-dae, otherwise "joint"
 
 Usage:
-  python -m scripts.train_joint --model res8  --ckpt-dir /content/ckpt --out /content/results
-  python -m scripts.train_joint --model res8  --no-dae --ckpt-dir /content/ckpt --out /content/results
+  python -m scripts.train_joint --model res8  --no-dae --epochs 26
+  python -m scripts.train_joint --model dscnn --no-dae --epochs 30
+  python -m scripts.train_joint --model res8  --epochs 26
 """
 import argparse
 import json
@@ -28,12 +31,12 @@ from torch.utils.data import DataLoader
 
 from src.dae import DenoisedClassifier, DenoisingAE
 from src.dataset import KWSDataset
-from src.evaluate import evaluate
 from src.models import build_model, count_params
 from src.train import RECIPES, make_optim
 
 
 def main():
+    """Train the classifier on noisy clips, with or without the autoencoder in front of it."""
     p = argparse.ArgumentParser()
     p.add_argument("--model", required=True, choices=["res8", "dscnn"])
     p.add_argument("--root", default="data/speech_commands_v0.02")

@@ -8,6 +8,7 @@ URL = "https://storage.googleapis.com/download.tensorflow.org/data/speech_comman
 
 
 def main():
+    """Download the archive, extract it and delete the archive."""
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="data/speech_commands_v0.02")
     a = p.parse_args()

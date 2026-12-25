@@ -15,6 +15,7 @@ from src.labels import CLASSES
 
 
 def main():
+    """Print the class counts and save the example plots."""
     p = argparse.ArgumentParser()
     p.add_argument("--root", default="data/speech_commands_v0.02")
     p.add_argument("--out", default="results")

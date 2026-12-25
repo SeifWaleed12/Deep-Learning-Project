@@ -33,6 +33,7 @@ HELDOUT_NOISE = {"exercise_bike.wav", "running_tap.wav"}
 
 
 def load_wav(path):
+    """Read a 16 kHz wav file as a mono float32 array."""
     wav, sr = sf.read(path, dtype="float32")
     if wav.ndim > 1:
         wav = wav.mean(axis=1)
@@ -41,6 +42,7 @@ def load_wav(path):
 
 
 def load_noises(root, noise_set="all"):
+    """Load the background noise files of one group: "train", "heldout" or "all"."""
     noise_dir = os.path.join(root, "_background_noise_")
     files = [f for f in sorted(os.listdir(noise_dir)) if f.endswith(".wav")]
     if noise_set == "train":
@@ -54,12 +56,14 @@ def load_noises(root, noise_set="all"):
 
 
 def pad_or_trim(wav, n=NUM_SAMPLES):
+    """Force a clip to exactly n samples (1 second)."""
     if len(wav) >= n:
         return wav[:n]
     return np.pad(wav, (0, n - len(wav)))
 
 
 def time_shift(wav, max_shift):
+    """Shift the clip left or right by up to max_shift samples, filling with zeros."""
     s = random.randint(-max_shift, max_shift)
     if s > 0:
         return np.pad(wav, (s, 0))[:len(wav)]
@@ -69,6 +73,7 @@ def time_shift(wav, max_shift):
 
 
 def random_noise_clip(noises, rng):
+    """Cut a random 1-second piece from a random noise file."""
     noise = noises[rng.randrange(len(noises))]
     start = rng.randint(0, len(noise) - NUM_SAMPLES)
     return noise[start:start + NUM_SAMPLES]
@@ -85,6 +90,13 @@ def mix_at_snr(wav, noise, snr_db):
 
 
 class KWSDataset(Dataset):
+    """Speech Commands clips as MFCC tensors.
+
+    Default: (features, label), with the original augmentation in training.
+    eval_snr_db: noise at a fixed SNR for testing.
+    pairs=True: (noisy, clean, label), used for noise training and the autoencoder.
+    """
+
     def __init__(self, root, split, features="mfcc", n_mels=40, n_mfcc=40,
                  noise_prob=0.8, noise_vol=0.1, shift_ms=100, spec_augment=False,
                  eval_snr_db=None, silence_pct=10, unknown_pct=10, seed=0,
@@ -121,10 +133,12 @@ class KWSDataset(Dataset):
         return len(self.items)
 
     def _feat(self, wav):
+        """Turn a waveform into MFCC features of shape (40, 98)."""
         wav = np.clip(wav, -1.0, 1.0).astype(np.float32)
         return self.extract(torch.from_numpy(wav))           # (n_coef, 98)
 
     def _get_pair(self, i, wav, label):
+        """Noise training: 10% of clips stay clean, the rest get a random SNR from snr_range."""
         rng = random if self.train else random.Random(f"{self.seed}-{self.split}-{i}")
         clean = time_shift(wav, self.max_shift) if self.train else wav
         if rng.random() < 0.1:                                # keep some clean->clean pairs
@@ -166,4 +180,5 @@ class KWSDataset(Dataset):
 
 
 def class_names():
+    """Return the 12 label names in index order."""
     return CLASSES

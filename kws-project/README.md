@@ -1,97 +1,103 @@
 # DL-13: Voice Command Recognition for Smart Devices
 
-Keyword spotting on Google Speech Commands V2 (12 classes). Baselines: res8 (Tang & Lin 2018), DS-CNN (Zhang et al. 2017), KWT-1 (Berg et al. 2021). Contribution: denoising autoencoder front-end, evaluated under noise.
+Keyword spotting on Google Speech Commands V2 (10 commands + unknown + silence). We reproduce three papers, measure how much accuracy the models lose at controlled noise levels, and test two fixes.
 
-## Structure
-```
-src/labels.py     12 classes (0=silence, 1=unknown, 2-11=keywords)
-src/index.py      official train/val/test split + silence/unknown samples
-src/dataset.py    PyTorch Dataset: MFCC (1x40x98), augmentation, noisy eval (SNR)
-src/download.py   downloads Speech Commands V2
-src/models.py     res8, DS-CNN, KWT-1
-src/dae.py        denoising autoencoder
-src/train.py      trains a baseline (original recipe)
-src/evaluate.py   accuracy and loss
-scripts/check_data.py   class counts + MFCC examples
-scripts/train_dae.py    trains the denoising autoencoder
-scripts/train_joint.py  noise training (--no-dae) or joint DAE + classifier
-scripts/eval_noise.py   accuracy on clean and noisy test sets
-scripts/run_seeds.py    final experiment: all runs + summary table
-tests/test_index.py     split-logic test
-data/  results/  notebooks/
-```
+| Paper | Model here |
+|---|---|
+| Tang & Lin 2018, arXiv:1710.10361 | `res8` (110,927 parameters) |
+| Zhang et al. 2017, arXiv:1711.07128 | `dscnn` (23,260) |
+| Berg et al. 2021, arXiv:2104.00769 | `kwt1` (609,692) |
 
-## Step 1: GitHub repo (one team member)
-```bash
-cd kws-project
-git init && git add . && git commit -m "Initial project scaffold"
-# create an empty repo on github.com (e.g. dl13-kws), then:
-git remote add origin https://github.com/<user>/dl13-kws.git
-git branch -M main && git push -u origin main
-```
-Add teammates under Settings > Collaborators.
-
-## Step 2: GPU notebook (Colab / Kaggle)
-```python
-!git clone https://github.com/<user>/dl13-kws.git
-%cd dl13-kws
-!pip install -q -r requirements.txt
-```
-Runtime > Change runtime type > GPU.
-
-## Step 3: Download data (about 2.3 GB)
-```bash
-python -m src.download --out data/speech_commands_v0.02
-```
-
-## Step 4-6: Verify pipeline
-```bash
-python -m tests.test_index
-python -m scripts.check_data --root data/speech_commands_v0.02
-```
-Expected: 12 classes in every split, sample shape `(1, 40, 98)`, plots in `results/`.
-
-## Noisy test set (used later)
-```python
-from src.dataset import KWSDataset
-test_10db = KWSDataset("data/speech_commands_v0.02", "test", eval_snr_db=10)
-```
-
-## Final experiment: original recipe vs noise training
-```bash
-python -m scripts.run_seeds             # train and test everything, then print the summary
-python -m scripts.run_seeds --summary   # only print the summary
-```
-Needs an NVIDIA GPU and the dataset. It took about 2.5 hours on a GTX 1650. Finished runs are skipped,
-so after an interruption run the same command again. If memory runs out, add `--workers 2`.
-
-- **Original:** background noise at low volume; 25% of the training silence clips stay exactly zero.
-- **Noise-trained:** noise mixed in at a random SNR of 0-20 dB; about 10% of clips stay clean.
-- res8 trains for 26 epochs and DS-CNN for 30, each with seeds 0, 1 and 2.
-
-### Results
-Test accuracy (%), mean ± standard deviation over 3 seeds (`results/summary.csv`):
+## Main result (test accuracy %, mean ± standard deviation over 3 seeds)
 
 | Test | res8 original | res8 noise-trained | DS-CNN original | DS-CNN noise-trained |
 |---|---|---|---|---|
 | Clean | 96.18 ± 0.14 | 95.31 ± 0.26 | 94.09 ± 0.32 | 92.62 ± 0.44 |
-| Seen, 20 dB | 94.86 ± 0.11 | 95.07 ± 0.19 | 91.62 ± 0.39 | 92.85 ± 0.16 |
-| Seen, 10 dB | 92.54 ± 0.36 | 93.68 ± 0.20 | 87.59 ± 0.68 | 91.00 ± 0.05 |
-| Seen, 5 dB | 89.57 ± 0.36 | 91.97 ± 0.27 | 82.23 ± 1.03 | 88.67 ± 0.38 |
-| Seen, 0 dB | 80.58 ± 0.13 | 88.45 ± 0.45 | 70.04 ± 1.98 | 83.37 ± 0.37 |
-| Unseen, 20 dB | 95.16 ± 0.05 | 94.68 ± 0.26 | 92.60 ± 0.06 | 91.69 ± 0.75 |
-| Unseen, 10 dB | 93.20 ± 0.20 | 93.27 ± 0.33 | 89.26 ± 0.36 | 88.78 ± 1.63 |
-| Unseen, 5 dB | 90.21 ± 0.23 | 91.51 ± 0.47 | 84.31 ± 1.56 | 85.73 ± 1.65 |
-| Unseen, 0 dB | 82.40 ± 0.42 | 87.88 ± 0.58 | 72.15 ± 4.00 | 79.59 ± 1.46 |
+| Known noise, 20 dB | 94.86 ± 0.11 | 95.07 ± 0.19 | 91.62 ± 0.39 | 92.85 ± 0.16 |
+| Known noise, 10 dB | 92.54 ± 0.36 | 93.68 ± 0.20 | 87.59 ± 0.68 | 91.00 ± 0.05 |
+| Known noise, 5 dB | 89.57 ± 0.36 | 91.97 ± 0.27 | 82.23 ± 1.03 | 88.67 ± 0.38 |
+| Known noise, 0 dB | 80.58 ± 0.13 | 88.45 ± 0.45 | 70.04 ± 1.98 | 83.37 ± 0.37 |
+| New noise, 20 dB | 95.16 ± 0.05 | 94.68 ± 0.26 | 92.60 ± 0.06 | 91.69 ± 0.75 |
+| New noise, 10 dB | 93.20 ± 0.20 | 93.27 ± 0.33 | 89.26 ± 0.36 | 88.78 ± 1.63 |
+| New noise, 5 dB | 90.21 ± 0.23 | 91.51 ± 0.47 | 84.31 ± 1.56 | 85.73 ± 1.65 |
+| New noise, 0 dB | 82.40 ± 0.42 | 87.88 ± 0.58 | 72.15 ± 4.00 | 79.59 ± 1.46 |
 
-- **Strong noise (0 dB):** noise training improves both models, on seen and unseen noise.
-- **Clean audio:** noise training lowers accuracy by 0.9 points (res8) and 1.5 points (DS-CNN).
-- **Mild unseen noise:** no benefit at 20 dB (slightly lower), and differences at 10 dB are within the spread.
-- res8 is more accurate than DS-CNN in every test with the same recipe, but it is larger (110,927 vs 23,260 parameters).
+- **Noise training** mixes noise into the training audio at a random SNR of 0 to 20 dB. At 0 dB, every noise-trained run beat every original run, for both models and both kinds of noise. It adds no parameters and costs 0.9 (res8) and 1.5 (DS-CNN) points on clean audio.
+- **Denoising autoencoder (one seed):** hurt every model when trained separately. Trained jointly, it helped DS-CNN on known noise only.
+- **KWT-1 (one seed, original recipe):** 97.14 clean, 86.05 at 0 dB new noise.
+- Known noise (`seen` in the files): dishes, miaowing, pink, white. New noise (`unseen`): exercise bike, running tap. The noise-trained models and the autoencoder never hear the new noise in training; the original recipe does hear it at low volume.
+- Mild new noise (10 to 20 dB): no benefit. With only 3 seeds, read small differences with caution.
+- Files: `results/summary.csv` (3 seeds), one JSON file per run, and `run_log.txt`. Autoencoder and KWT-1: `results/seed0_accuracy.csv`. In that file the noise-trained DS-CNN used 20 epochs; the 3-seed runs used 30.
 
-### Notes
-- Three of the four seed 0 runs (res8 original, res8 noise-trained, DS-CNN original) were measured on Colab;
-  their accuracies are stored in `scripts/run_seeds.py`. The other nine runs were trained on one Windows PC.
-- "Seen" noise is dishes, miaowing, pink and white noise. "Unseen" is exercise bike and running tap. These two are
-  unseen only for the noise-trained models: the original recipe uses all six noise files at low volume.
-- With only 3 seeds, small differences should be read with caution.
+## Structure
+
+```
+src/labels.py, index.py    12 classes; official train/val/test split
+src/dataset.py             MFCC features (1x40x98), augmentation, noise mixing at a set SNR
+src/models.py              res8, DS-CNN, KWT-1
+src/dae.py                 denoising autoencoder
+src/train.py               original recipes
+src/evaluate.py            accuracy
+src/download.py            dataset download
+scripts/train_joint.py     noise training (--no-dae) and joint autoencoder training
+scripts/train_dae.py       separate autoencoder
+scripts/eval_noise.py      test on clean audio and at 20, 10, 5, 0 dB
+scripts/run_seeds.py       final experiment over 3 seeds, with a summary table
+scripts/check_data.py      class counts and example plots
+tests/test_index.py        split test
+```
+
+## Setup
+
+Run everything from the `kws-project` folder. An NVIDIA GPU is recommended.
+
+```
+pip install -r requirements.txt
+python -m src.download --out data/speech_commands_v0.02
+python -m tests.test_index
+python -m scripts.check_data
+```
+
+## Pipeline
+
+```
+download.py -> index.py (split) -> dataset.py (noise + MFCC) -> train.py or train_joint.py -> eval_noise.py
+                                                                       `------ run_seeds.py runs both ------'
+```
+
+Training keeps the epoch with the best validation accuracy. The test set is used only at the end.
+
+## Reproduce
+
+```
+# 1. Original recipes (add --silence-zero-prob 0.25 so training includes true silence)
+python -m src.train --model res8  --silence-zero-prob 0.25
+python -m src.train --model dscnn --silence-zero-prob 0.25
+python -m src.train --model kwt1  --silence-zero-prob 0.25 --epochs 40
+
+# 2. Noise training (our change)
+python -m scripts.train_joint --model res8  --no-dae --epochs 26
+python -m scripts.train_joint --model dscnn --no-dae --epochs 30
+
+# 3. Autoencoder experiments: separate, then joint
+python -m scripts.train_dae
+python -m scripts.train_joint --model res8  --epochs 26
+python -m scripts.train_joint --model dscnn --epochs 20
+
+# 4. Noise tests
+python -m scripts.eval_noise --ckpt checkpoints/res8_seed0_sz.pt
+python -m scripts.eval_noise --ckpt checkpoints/res8_seed0_sz.pt --dae checkpoints/dae_ch8_seed0.pt
+python -m scripts.eval_noise --ckpt checkpoints/res8_pairs_seed0.pt
+python -m scripts.eval_noise --ckpt checkpoints/res8_joint_seed0.pt --dae checkpoints/dae_res8_joint_seed0.pt
+
+# 5. The final experiment: 3 seeds and the results table. About 2.5 hours on a GTX 1650;
+#    finished runs are skipped. If memory runs out, add --workers 2
+python -m scripts.run_seeds
+```
+
+## Differences from the papers
+
+- All models use Speech Commands V2; papers 1 and 2 used V1.
+- All models use 40 MFCC values and input batch normalization; DS-CNN in the paper used 10.
+- KWT-1 is trained for 40 epochs (about 1.5M examples instead of 12M), without distillation.
+- Three of the four seed 0 runs were trained on Colab and their accuracies are stored in `scripts/run_seeds.py`; the other nine runs were trained on one Windows PC.
