@@ -1,0 +1,420 @@
+GPU: NVIDIA GeForce GTX 1650 | workers: 6
+
+=== [1/9] dscnn noise-trained seed 0
+dscnn [pairs]: 23,260 params | epochs 30 batch 100 lam 1.0 | cuda
+ep  1/30 | train loss 2.162 acc 0.2792 | val(noisy) acc 0.4706 | lr 0.00050 | 114s *best*
+ep  2/30 | train loss 1.479 acc 0.5624 | val(noisy) acc 0.6718 | lr 0.00050 | 143s *best*
+ep  3/30 | train loss 1.037 acc 0.7132 | val(noisy) acc 0.7646 | lr 0.00050 | 171s *best*
+ep  4/30 | train loss 0.795 acc 0.7735 | val(noisy) acc 0.7837 | lr 0.00050 | 201s *best*
+ep  5/30 | train loss 0.667 acc 0.8042 | val(noisy) acc 0.8172 | lr 0.00050 | 229s *best*
+ep  6/30 | train loss 0.576 acc 0.8308 | val(noisy) acc 0.8348 | lr 0.00050 | 259s *best*
+ep  7/30 | train loss 0.517 acc 0.8422 | val(noisy) acc 0.8598 | lr 0.00050 | 287s *best*
+ep  8/30 | train loss 0.475 acc 0.8532 | val(noisy) acc 0.8596 | lr 0.00050 | 315s
+ep  9/30 | train loss 0.445 acc 0.8602 | val(noisy) acc 0.8773 | lr 0.00050 | 344s *best*
+ep 10/30 | train loss 0.422 acc 0.8673 | val(noisy) acc 0.8812 | lr 0.00050 | 374s *best*
+ep 11/30 | train loss 0.403 acc 0.8712 | val(noisy) acc 0.8742 | lr 0.00050 | 403s
+ep 12/30 | train loss 0.384 acc 0.8770 | val(noisy) acc 0.8839 | lr 0.00050 | 432s *best*
+ep 13/30 | train loss 0.367 acc 0.8836 | val(noisy) acc 0.8895 | lr 0.00050 | 461s *best*
+ep 14/30 | train loss 0.352 acc 0.8875 | val(noisy) acc 0.8940 | lr 0.00050 | 490s *best*
+ep 15/30 | train loss 0.342 acc 0.8901 | val(noisy) acc 0.8958 | lr 0.00050 | 520s *best*
+ep 16/30 | train loss 0.322 acc 0.8969 | val(noisy) acc 0.9104 | lr 0.00010 | 549s *best*
+ep 17/30 | train loss 0.315 acc 0.8988 | val(noisy) acc 0.9097 | lr 0.00010 | 579s
+ep 18/30 | train loss 0.314 acc 0.8998 | val(noisy) acc 0.9142 | lr 0.00010 | 608s *best*
+ep 19/30 | train loss 0.309 acc 0.9005 | val(noisy) acc 0.9136 | lr 0.00010 | 638s
+ep 20/30 | train loss 0.306 acc 0.9023 | val(noisy) acc 0.9109 | lr 0.00010 | 667s
+ep 21/30 | train loss 0.307 acc 0.9002 | val(noisy) acc 0.9131 | lr 0.00010 | 697s
+ep 22/30 | train loss 0.305 acc 0.9015 | val(noisy) acc 0.9115 | lr 0.00010 | 727s
+ep 23/30 | train loss 0.300 acc 0.9037 | val(noisy) acc 0.9133 | lr 0.00010 | 756s
+ep 24/30 | train loss 0.302 acc 0.9032 | val(noisy) acc 0.9163 | lr 0.00010 | 786s *best*
+ep 25/30 | train loss 0.301 acc 0.9038 | val(noisy) acc 0.9138 | lr 0.00010 | 816s
+ep 26/30 | train loss 0.298 acc 0.9049 | val(noisy) acc 0.9163 | lr 0.00010 | 846s
+ep 27/30 | train loss 0.296 acc 0.9039 | val(noisy) acc 0.9138 | lr 0.00010 | 875s
+ep 28/30 | train loss 0.292 acc 0.9067 | val(noisy) acc 0.9133 | lr 0.00010 | 906s
+ep 29/30 | train loss 0.293 acc 0.9056 | val(noisy) acc 0.9174 | lr 0.00010 | 935s *best*
+ep 30/30 | train loss 0.290 acc 0.9076 | val(noisy) acc 0.9163 | lr 0.00010 | 966s
+saved checkpoints\dscnn_pairs_seed0.pt 
+       clean: 0.9311
+   seen_20dB: 0.9302
+   seen_10dB: 0.9096
+    seen_5dB: 0.8824
+    seen_0dB: 0.8380
+ unseen_20dB: 0.9231
+ unseen_10dB: 0.8950
+  unseen_5dB: 0.8670
+  unseen_0dB: 0.8065
+
+=== [2/9] res8 original seed 1
+res8: 110,927 params | train 36923 val 4443 test 4888 | epochs 26 batch 64 specaug False silence_zero_prob 0.25 | cuda
+ep   1/26 | train loss 1.046 acc 0.6438 | val acc 0.7340 | lr 0.10000 | 81s *best*
+ep   2/26 | train loss 0.477 acc 0.8446 | val acc 0.8719 | lr 0.10000 | 99s *best*
+ep   3/26 | train loss 0.380 acc 0.8772 | val acc 0.9111 | lr 0.10000 | 116s *best*
+ep   4/26 | train loss 0.319 acc 0.8966 | val acc 0.9086 | lr 0.10000 | 134s
+ep   5/26 | train loss 0.291 acc 0.9064 | val acc 0.9293 | lr 0.10000 | 152s *best*
+ep   6/26 | train loss 0.265 acc 0.9146 | val acc 0.9275 | lr 0.10000 | 170s
+ep   7/26 | train loss 0.251 acc 0.9192 | val acc 0.9289 | lr 0.10000 | 188s
+ep   8/26 | train loss 0.245 acc 0.9207 | val acc 0.9347 | lr 0.10000 | 206s *best*
+ep   9/26 | train loss 0.231 acc 0.9239 | val acc 0.9350 | lr 0.10000 | 224s *best*
+ep  10/26 | train loss 0.211 acc 0.9301 | val acc 0.9386 | lr 0.10000 | 242s *best*
+ep  11/26 | train loss 0.208 acc 0.9317 | val acc 0.9464 | lr 0.10000 | 260s *best*
+ep  12/26 | train loss 0.197 acc 0.9352 | val acc 0.9491 | lr 0.10000 | 278s *best*
+ep  13/26 | train loss 0.189 acc 0.9377 | val acc 0.9460 | lr 0.10000 | 297s
+ep  14/26 | train loss 0.192 acc 0.9371 | val acc 0.9383 | lr 0.10000 | 316s
+ep  15/26 | train loss 0.184 acc 0.9399 | val acc 0.9480 | lr 0.10000 | 334s
+ep  16/26 | train loss 0.133 acc 0.9560 | val acc 0.9629 | lr 0.01000 | 352s *best*
+ep  17/26 | train loss 0.123 acc 0.9589 | val acc 0.9615 | lr 0.01000 | 372s
+ep  18/26 | train loss 0.120 acc 0.9596 | val acc 0.9633 | lr 0.01000 | 390s *best*
+ep  19/26 | train loss 0.115 acc 0.9612 | val acc 0.9622 | lr 0.01000 | 409s
+ep  20/26 | train loss 0.116 acc 0.9619 | val acc 0.9629 | lr 0.01000 | 428s
+ep  21/26 | train loss 0.114 acc 0.9614 | val acc 0.9624 | lr 0.01000 | 447s
+ep  22/26 | train loss 0.106 acc 0.9633 | val acc 0.9624 | lr 0.00100 | 465s
+ep  23/26 | train loss 0.109 acc 0.9639 | val acc 0.9620 | lr 0.00100 | 484s
+ep  24/26 | train loss 0.106 acc 0.9654 | val acc 0.9615 | lr 0.00100 | 503s
+ep  25/26 | train loss 0.103 acc 0.9655 | val acc 0.9633 | lr 0.00010 | 522s
+ep  26/26 | train loss 0.105 acc 0.9656 | val acc 0.9620 | lr 0.00010 | 540s
+TEST accuracy (best-val checkpoint): 0.9577
+       clean: 0.9605
+   seen_20dB: 0.9474
+   seen_10dB: 0.9216
+    seen_5dB: 0.8916
+    seen_0dB: 0.8059
+ unseen_20dB: 0.9521
+ unseen_10dB: 0.9302
+  unseen_5dB: 0.8995
+  unseen_0dB: 0.8263
+
+=== [3/9] res8 noise-trained seed 1
+res8 [pairs]: 110,927 params | epochs 26 batch 64 lam 1.0 | cuda
+ep  1/26 | train loss 1.134 acc 0.6147 | val(noisy) acc 0.7986 | lr 0.10000 | 140s *best*
+ep  2/26 | train loss 0.551 acc 0.8215 | val(noisy) acc 0.8341 | lr 0.10000 | 169s *best*
+ep  3/26 | train loss 0.459 acc 0.8501 | val(noisy) acc 0.8564 | lr 0.10000 | 197s *best*
+ep  4/26 | train loss 0.402 acc 0.8690 | val(noisy) acc 0.8544 | lr 0.10000 | 224s
+ep  5/26 | train loss 0.375 acc 0.8762 | val(noisy) acc 0.8895 | lr 0.10000 | 253s *best*
+ep  6/26 | train loss 0.344 acc 0.8872 | val(noisy) acc 0.8942 | lr 0.10000 | 280s *best*
+ep  7/26 | train loss 0.329 acc 0.8918 | val(noisy) acc 0.8962 | lr 0.10000 | 309s *best*
+ep  8/26 | train loss 0.320 acc 0.8943 | val(noisy) acc 0.9156 | lr 0.10000 | 337s *best*
+ep  9/26 | train loss 0.299 acc 0.9014 | val(noisy) acc 0.8924 | lr 0.10000 | 365s
+ep 10/26 | train loss 0.286 acc 0.9050 | val(noisy) acc 0.9149 | lr 0.10000 | 394s
+ep 11/26 | train loss 0.280 acc 0.9071 | val(noisy) acc 0.9091 | lr 0.10000 | 421s
+ep 12/26 | train loss 0.221 acc 0.9250 | val(noisy) acc 0.9327 | lr 0.01000 | 450s *best*
+ep 13/26 | train loss 0.198 acc 0.9331 | val(noisy) acc 0.9336 | lr 0.01000 | 479s *best*
+ep 14/26 | train loss 0.196 acc 0.9356 | val(noisy) acc 0.9329 | lr 0.01000 | 507s
+ep 15/26 | train loss 0.192 acc 0.9345 | val(noisy) acc 0.9327 | lr 0.01000 | 535s
+ep 16/26 | train loss 0.189 acc 0.9363 | val(noisy) acc 0.9316 | lr 0.01000 | 563s
+ep 17/26 | train loss 0.187 acc 0.9372 | val(noisy) acc 0.9327 | lr 0.00100 | 592s
+ep 18/26 | train loss 0.182 acc 0.9372 | val(noisy) acc 0.9341 | lr 0.00100 | 621s *best*
+ep 19/26 | train loss 0.182 acc 0.9386 | val(noisy) acc 0.9336 | lr 0.00100 | 650s
+ep 20/26 | train loss 0.184 acc 0.9373 | val(noisy) acc 0.9327 | lr 0.00100 | 678s
+ep 21/26 | train loss 0.184 acc 0.9363 | val(noisy) acc 0.9350 | lr 0.00100 | 707s *best*
+ep 22/26 | train loss 0.181 acc 0.9384 | val(noisy) acc 0.9329 | lr 0.00100 | 736s
+ep 23/26 | train loss 0.183 acc 0.9384 | val(noisy) acc 0.9329 | lr 0.00100 | 765s
+ep 24/26 | train loss 0.180 acc 0.9388 | val(noisy) acc 0.9347 | lr 0.00100 | 794s
+ep 25/26 | train loss 0.176 acc 0.9405 | val(noisy) acc 0.9338 | lr 0.00010 | 822s
+ep 26/26 | train loss 0.182 acc 0.9385 | val(noisy) acc 0.9338 | lr 0.00010 | 852s
+saved checkpoints\res8_pairs_seed1.pt 
+       clean: 0.9503
+   seen_20dB: 0.9501
+   seen_10dB: 0.9356
+    seen_5dB: 0.9167
+    seen_0dB: 0.8797
+ unseen_20dB: 0.9448
+ unseen_10dB: 0.9292
+  unseen_5dB: 0.9100
+  unseen_0dB: 0.8727
+
+=== [4/9] dscnn original seed 1
+dscnn: 23,260 params | train 36923 val 4443 test 4888 | epochs 30 batch 100 specaug False silence_zero_prob 0.25 | cuda
+ep   1/30 | train loss 2.124 acc 0.2948 | val acc 0.4718 | lr 0.00050 | 76s *best*
+ep   2/30 | train loss 1.426 acc 0.6052 | val acc 0.7013 | lr 0.00050 | 95s *best*
+ep   3/30 | train loss 0.951 acc 0.7491 | val acc 0.7853 | lr 0.00050 | 116s *best*
+ep   4/30 | train loss 0.709 acc 0.8043 | val acc 0.8519 | lr 0.00050 | 136s *best*
+ep   5/30 | train loss 0.571 acc 0.8417 | val acc 0.8686 | lr 0.00050 | 156s *best*
+ep   6/30 | train loss 0.481 acc 0.8655 | val acc 0.8884 | lr 0.00050 | 177s *best*
+ep   7/30 | train loss 0.417 acc 0.8810 | val acc 0.8922 | lr 0.00050 | 197s *best*
+ep   8/30 | train loss 0.379 acc 0.8883 | val acc 0.9050 | lr 0.00050 | 218s *best*
+ep   9/30 | train loss 0.349 acc 0.8990 | val acc 0.9070 | lr 0.00050 | 239s *best*
+ep  10/30 | train loss 0.325 acc 0.9030 | val acc 0.9102 | lr 0.00050 | 259s *best*
+ep  11/30 | train loss 0.304 acc 0.9074 | val acc 0.9221 | lr 0.00050 | 280s *best*
+ep  12/30 | train loss 0.289 acc 0.9120 | val acc 0.9183 | lr 0.00050 | 301s
+ep  13/30 | train loss 0.277 acc 0.9146 | val acc 0.9266 | lr 0.00050 | 322s *best*
+ep  14/30 | train loss 0.265 acc 0.9176 | val acc 0.9203 | lr 0.00050 | 343s
+ep  15/30 | train loss 0.257 acc 0.9208 | val acc 0.9251 | lr 0.00050 | 364s
+ep  16/30 | train loss 0.232 acc 0.9280 | val acc 0.9377 | lr 0.00010 | 386s *best*
+ep  17/30 | train loss 0.227 acc 0.9294 | val acc 0.9383 | lr 0.00010 | 407s *best*
+ep  18/30 | train loss 0.224 acc 0.9312 | val acc 0.9401 | lr 0.00010 | 428s *best*
+ep  19/30 | train loss 0.221 acc 0.9312 | val acc 0.9386 | lr 0.00010 | 450s
+ep  20/30 | train loss 0.220 acc 0.9324 | val acc 0.9372 | lr 0.00010 | 471s
+ep  21/30 | train loss 0.219 acc 0.9319 | val acc 0.9410 | lr 0.00010 | 493s *best*
+ep  22/30 | train loss 0.218 acc 0.9332 | val acc 0.9417 | lr 0.00010 | 515s *best*
+ep  23/30 | train loss 0.212 acc 0.9361 | val acc 0.9417 | lr 0.00010 | 536s
+ep  24/30 | train loss 0.214 acc 0.9342 | val acc 0.9406 | lr 0.00010 | 558s
+ep  25/30 | train loss 0.213 acc 0.9330 | val acc 0.9419 | lr 0.00010 | 579s *best*
+ep  26/30 | train loss 0.212 acc 0.9350 | val acc 0.9426 | lr 0.00010 | 601s *best*
+ep  27/30 | train loss 0.208 acc 0.9351 | val acc 0.9424 | lr 0.00010 | 623s
+ep  28/30 | train loss 0.206 acc 0.9361 | val acc 0.9419 | lr 0.00010 | 645s
+ep  29/30 | train loss 0.207 acc 0.9362 | val acc 0.9413 | lr 0.00010 | 666s
+ep  30/30 | train loss 0.205 acc 0.9365 | val acc 0.9426 | lr 0.00010 | 688s
+TEST accuracy (best-val checkpoint): 0.9405
+       clean: 0.9446
+   seen_20dB: 0.9126
+   seen_10dB: 0.8680
+    seen_5dB: 0.8114
+    seen_0dB: 0.6776
+ unseen_20dB: 0.9253
+ unseen_10dB: 0.8901
+  unseen_5dB: 0.8275
+  unseen_0dB: 0.6825
+
+=== [5/9] dscnn noise-trained seed 1
+dscnn [pairs]: 23,260 params | epochs 30 batch 100 lam 1.0 | cuda
+ep  1/30 | train loss 2.168 acc 0.2760 | val(noisy) acc 0.4112 | lr 0.00050 | 88s *best*
+ep  2/30 | train loss 1.509 acc 0.5592 | val(noisy) acc 0.6669 | lr 0.00050 | 116s *best*
+ep  3/30 | train loss 1.039 acc 0.7089 | val(noisy) acc 0.7560 | lr 0.00050 | 144s *best*
+ep  4/30 | train loss 0.804 acc 0.7691 | val(noisy) acc 0.7887 | lr 0.00050 | 172s *best*
+ep  5/30 | train loss 0.666 acc 0.8070 | val(noisy) acc 0.8339 | lr 0.00050 | 201s *best*
+ep  6/30 | train loss 0.573 acc 0.8301 | val(noisy) acc 0.8445 | lr 0.00050 | 230s *best*
+ep  7/30 | train loss 0.518 acc 0.8430 | val(noisy) acc 0.8506 | lr 0.00050 | 260s *best*
+ep  8/30 | train loss 0.475 acc 0.8540 | val(noisy) acc 0.8634 | lr 0.00050 | 290s *best*
+ep  9/30 | train loss 0.437 acc 0.8636 | val(noisy) acc 0.8679 | lr 0.00050 | 321s *best*
+ep 10/30 | train loss 0.411 acc 0.8709 | val(noisy) acc 0.8843 | lr 0.00050 | 350s *best*
+ep 11/30 | train loss 0.397 acc 0.8742 | val(noisy) acc 0.8866 | lr 0.00050 | 380s *best*
+ep 12/30 | train loss 0.372 acc 0.8823 | val(noisy) acc 0.8852 | lr 0.00050 | 410s
+ep 13/30 | train loss 0.363 acc 0.8838 | val(noisy) acc 0.8935 | lr 0.00050 | 441s *best*
+ep 14/30 | train loss 0.354 acc 0.8860 | val(noisy) acc 0.8962 | lr 0.00050 | 471s *best*
+ep 15/30 | train loss 0.341 acc 0.8908 | val(noisy) acc 0.8807 | lr 0.00050 | 501s
+ep 16/30 | train loss 0.318 acc 0.8971 | val(noisy) acc 0.9061 | lr 0.00010 | 531s *best*
+ep 17/30 | train loss 0.315 acc 0.8988 | val(noisy) acc 0.9050 | lr 0.00010 | 561s
+ep 18/30 | train loss 0.310 acc 0.9011 | val(noisy) acc 0.9057 | lr 0.00010 | 591s
+ep 19/30 | train loss 0.306 acc 0.9008 | val(noisy) acc 0.9082 | lr 0.00010 | 622s *best*
+ep 20/30 | train loss 0.306 acc 0.8999 | val(noisy) acc 0.9082 | lr 0.00010 | 652s
+ep 21/30 | train loss 0.296 acc 0.9049 | val(noisy) acc 0.9066 | lr 0.00010 | 683s
+ep 22/30 | train loss 0.301 acc 0.9043 | val(noisy) acc 0.9091 | lr 0.00010 | 714s *best*
+ep 23/30 | train loss 0.299 acc 0.9038 | val(noisy) acc 0.9102 | lr 0.00010 | 744s *best*
+ep 24/30 | train loss 0.296 acc 0.9040 | val(noisy) acc 0.9124 | lr 0.00010 | 775s *best*
+ep 25/30 | train loss 0.294 acc 0.9055 | val(noisy) acc 0.9100 | lr 0.00010 | 806s
+ep 26/30 | train loss 0.293 acc 0.9054 | val(noisy) acc 0.9118 | lr 0.00010 | 836s
+ep 27/30 | train loss 0.287 acc 0.9067 | val(noisy) acc 0.9097 | lr 0.00010 | 867s
+ep 28/30 | train loss 0.290 acc 0.9068 | val(noisy) acc 0.9136 | lr 0.00010 | 897s *best*
+ep 29/30 | train loss 0.293 acc 0.9057 | val(noisy) acc 0.9109 | lr 0.00010 | 928s
+ep 30/30 | train loss 0.287 acc 0.9074 | val(noisy) acc 0.9131 | lr 0.00010 | 958s
+saved checkpoints\dscnn_pairs_seed1.pt 
+       clean: 0.9251
+   seen_20dB: 0.9272
+   seen_10dB: 0.9106
+    seen_5dB: 0.8883
+    seen_0dB: 0.8314
+ unseen_20dB: 0.9190
+ unseen_10dB: 0.8991
+  unseen_5dB: 0.8666
+  unseen_0dB: 0.8020
+
+=== [6/9] res8 original seed 2
+res8: 110,927 params | train 36923 val 4443 test 4888 | epochs 26 batch 64 specaug False silence_zero_prob 0.25 | cuda
+ep   1/26 | train loss 1.066 acc 0.6371 | val acc 0.8433 | lr 0.10000 | 82s *best*
+ep   2/26 | train loss 0.467 acc 0.8486 | val acc 0.8897 | lr 0.10000 | 100s *best*
+ep   3/26 | train loss 0.374 acc 0.8803 | val acc 0.9115 | lr 0.10000 | 118s *best*
+ep   4/26 | train loss 0.322 acc 0.8956 | val acc 0.9246 | lr 0.10000 | 136s *best*
+ep   5/26 | train loss 0.296 acc 0.9050 | val acc 0.9266 | lr 0.10000 | 154s *best*
+ep   6/26 | train loss 0.266 acc 0.9137 | val acc 0.9320 | lr 0.10000 | 172s *best*
+ep   7/26 | train loss 0.256 acc 0.9177 | val acc 0.9370 | lr 0.10000 | 190s *best*
+ep   8/26 | train loss 0.240 acc 0.9207 | val acc 0.9352 | lr 0.10000 | 208s
+ep   9/26 | train loss 0.231 acc 0.9254 | val acc 0.9388 | lr 0.10000 | 227s *best*
+ep  10/26 | train loss 0.219 acc 0.9278 | val acc 0.9408 | lr 0.10000 | 246s *best*
+ep  11/26 | train loss 0.207 acc 0.9318 | val acc 0.9473 | lr 0.10000 | 265s *best*
+ep  12/26 | train loss 0.206 acc 0.9319 | val acc 0.9408 | lr 0.10000 | 283s
+ep  13/26 | train loss 0.191 acc 0.9377 | val acc 0.9325 | lr 0.10000 | 303s
+ep  14/26 | train loss 0.195 acc 0.9363 | val acc 0.9408 | lr 0.10000 | 321s
+ep  15/26 | train loss 0.140 acc 0.9542 | val acc 0.9599 | lr 0.01000 | 340s *best*
+ep  16/26 | train loss 0.130 acc 0.9579 | val acc 0.9572 | lr 0.01000 | 359s
+ep  17/26 | train loss 0.124 acc 0.9599 | val acc 0.9575 | lr 0.01000 | 378s
+ep  18/26 | train loss 0.120 acc 0.9604 | val acc 0.9586 | lr 0.01000 | 397s
+ep  19/26 | train loss 0.117 acc 0.9615 | val acc 0.9588 | lr 0.00100 | 416s
+ep  20/26 | train loss 0.116 acc 0.9620 | val acc 0.9588 | lr 0.00100 | 436s
+ep  21/26 | train loss 0.115 acc 0.9621 | val acc 0.9593 | lr 0.00100 | 455s
+ep  22/26 | train loss 0.114 acc 0.9623 | val acc 0.9595 | lr 0.00010 | 474s
+ep  23/26 | train loss 0.116 acc 0.9626 | val acc 0.9586 | lr 0.00010 | 494s
+ep  24/26 | train loss 0.112 acc 0.9629 | val acc 0.9588 | lr 0.00010 | 513s
+ep  25/26 | train loss 0.114 acc 0.9626 | val acc 0.9588 | lr 0.00001 | 532s
+ep  26/26 | train loss 0.114 acc 0.9621 | val acc 0.9590 | lr 0.00001 | 552s
+TEST accuracy (best-val checkpoint): 0.9601
+       clean: 0.9615
+   seen_20dB: 0.9495
+   seen_10dB: 0.9257
+    seen_5dB: 0.8985
+    seen_0dB: 0.8044
+ unseen_20dB: 0.9517
+ unseen_10dB: 0.9317
+  unseen_5dB: 0.9041
+  unseen_0dB: 0.8191
+
+=== [7/9] res8 noise-trained seed 2
+res8 [pairs]: 110,927 params | epochs 26 batch 64 lam 1.0 | cuda
+ep  1/26 | train loss 1.103 acc 0.6253 | val(noisy) acc 0.7884 | lr 0.10000 | 156s *best*
+ep  2/26 | train loss 0.557 acc 0.8196 | val(noisy) acc 0.8085 | lr 0.10000 | 185s *best*
+ep  3/26 | train loss 0.454 acc 0.8501 | val(noisy) acc 0.8737 | lr 0.10000 | 213s *best*
+ep  4/26 | train loss 0.407 acc 0.8669 | val(noisy) acc 0.8762 | lr 0.10000 | 242s *best*
+ep  5/26 | train loss 0.361 acc 0.8811 | val(noisy) acc 0.8762 | lr 0.10000 | 269s
+ep  6/26 | train loss 0.346 acc 0.8868 | val(noisy) acc 0.9014 | lr 0.10000 | 297s *best*
+ep  7/26 | train loss 0.323 acc 0.8942 | val(noisy) acc 0.8985 | lr 0.10000 | 325s
+ep  8/26 | train loss 0.308 acc 0.8991 | val(noisy) acc 0.9048 | lr 0.10000 | 354s *best*
+ep  9/26 | train loss 0.300 acc 0.9017 | val(noisy) acc 0.9039 | lr 0.10000 | 382s
+ep 10/26 | train loss 0.292 acc 0.9032 | val(noisy) acc 0.9158 | lr 0.10000 | 411s *best*
+ep 11/26 | train loss 0.282 acc 0.9072 | val(noisy) acc 0.9118 | lr 0.10000 | 439s
+ep 12/26 | train loss 0.269 acc 0.9116 | val(noisy) acc 0.9187 | lr 0.10000 | 468s *best*
+ep 13/26 | train loss 0.265 acc 0.9116 | val(noisy) acc 0.9154 | lr 0.10000 | 496s
+ep 14/26 | train loss 0.264 acc 0.9125 | val(noisy) acc 0.9201 | lr 0.10000 | 525s *best*
+ep 15/26 | train loss 0.249 acc 0.9175 | val(noisy) acc 0.9160 | lr 0.10000 | 553s
+ep 16/26 | train loss 0.248 acc 0.9178 | val(noisy) acc 0.9156 | lr 0.10000 | 582s
+ep 17/26 | train loss 0.248 acc 0.9177 | val(noisy) acc 0.9251 | lr 0.10000 | 611s *best*
+ep 18/26 | train loss 0.235 acc 0.9227 | val(noisy) acc 0.9217 | lr 0.10000 | 641s
+ep 19/26 | train loss 0.236 acc 0.9233 | val(noisy) acc 0.9154 | lr 0.10000 | 670s
+ep 20/26 | train loss 0.231 acc 0.9229 | val(noisy) acc 0.9244 | lr 0.10000 | 699s
+ep 21/26 | train loss 0.180 acc 0.9396 | val(noisy) acc 0.9399 | lr 0.01000 | 728s *best*
+ep 22/26 | train loss 0.172 acc 0.9425 | val(noisy) acc 0.9419 | lr 0.01000 | 757s *best*
+ep 23/26 | train loss 0.162 acc 0.9449 | val(noisy) acc 0.9406 | lr 0.01000 | 786s
+ep 24/26 | train loss 0.164 acc 0.9440 | val(noisy) acc 0.9428 | lr 0.01000 | 815s *best*
+ep 25/26 | train loss 0.157 acc 0.9483 | val(noisy) acc 0.9442 | lr 0.01000 | 844s *best*
+ep 26/26 | train loss 0.160 acc 0.9461 | val(noisy) acc 0.9435 | lr 0.01000 | 873s
+saved checkpoints\res8_pairs_seed2.pt 
+       clean: 0.9536
+   seen_20dB: 0.9493
+   seen_10dB: 0.9358
+    seen_5dB: 0.9221
+    seen_0dB: 0.8854
+ unseen_20dB: 0.9497
+ unseen_10dB: 0.9358
+  unseen_5dB: 0.9192
+  unseen_0dB: 0.8842
+
+=== [8/9] dscnn original seed 2
+dscnn: 23,260 params | train 36923 val 4443 test 4888 | epochs 30 batch 100 specaug False silence_zero_prob 0.25 | cuda
+ep   1/30 | train loss 2.133 acc 0.3103 | val acc 0.4873 | lr 0.00050 | 75s *best*
+ep   2/30 | train loss 1.345 acc 0.6154 | val acc 0.7148 | lr 0.00050 | 93s *best*
+ep   3/30 | train loss 0.937 acc 0.7500 | val acc 0.7607 | lr 0.00050 | 113s *best*
+ep   4/30 | train loss 0.705 acc 0.8117 | val acc 0.8436 | lr 0.00050 | 133s *best*
+ep   5/30 | train loss 0.568 acc 0.8415 | val acc 0.8816 | lr 0.00050 | 154s *best*
+ep   6/30 | train loss 0.481 acc 0.8630 | val acc 0.8857 | lr 0.00050 | 174s *best*
+ep   7/30 | train loss 0.426 acc 0.8771 | val acc 0.8985 | lr 0.00050 | 195s *best*
+ep   8/30 | train loss 0.384 acc 0.8878 | val acc 0.9052 | lr 0.00050 | 215s *best*
+ep   9/30 | train loss 0.355 acc 0.8950 | val acc 0.9129 | lr 0.00050 | 236s *best*
+ep  10/30 | train loss 0.329 acc 0.9005 | val acc 0.9086 | lr 0.00050 | 257s
+ep  11/30 | train loss 0.313 acc 0.9054 | val acc 0.9219 | lr 0.00050 | 278s *best*
+ep  12/30 | train loss 0.297 acc 0.9076 | val acc 0.9165 | lr 0.00050 | 298s
+ep  13/30 | train loss 0.286 acc 0.9118 | val acc 0.9271 | lr 0.00050 | 320s *best*
+ep  14/30 | train loss 0.268 acc 0.9174 | val acc 0.9248 | lr 0.00050 | 342s
+ep  15/30 | train loss 0.258 acc 0.9182 | val acc 0.9266 | lr 0.00050 | 363s
+ep  16/30 | train loss 0.237 acc 0.9251 | val acc 0.9383 | lr 0.00010 | 384s *best*
+ep  17/30 | train loss 0.230 acc 0.9301 | val acc 0.9379 | lr 0.00010 | 406s
+ep  18/30 | train loss 0.229 acc 0.9279 | val acc 0.9372 | lr 0.00010 | 427s
+ep  19/30 | train loss 0.224 acc 0.9305 | val acc 0.9361 | lr 0.00010 | 449s
+ep  20/30 | train loss 0.225 acc 0.9303 | val acc 0.9329 | lr 0.00010 | 471s
+ep  21/30 | train loss 0.222 acc 0.9311 | val acc 0.9390 | lr 0.00010 | 493s *best*
+ep  22/30 | train loss 0.219 acc 0.9315 | val acc 0.9383 | lr 0.00010 | 515s
+ep  23/30 | train loss 0.219 acc 0.9318 | val acc 0.9370 | lr 0.00010 | 537s
+ep  24/30 | train loss 0.216 acc 0.9328 | val acc 0.9395 | lr 0.00010 | 560s *best*
+ep  25/30 | train loss 0.213 acc 0.9336 | val acc 0.9404 | lr 0.00010 | 582s *best*
+ep  26/30 | train loss 0.214 acc 0.9337 | val acc 0.9399 | lr 0.00010 | 605s
+ep  27/30 | train loss 0.211 acc 0.9350 | val acc 0.9399 | lr 0.00010 | 626s
+ep  28/30 | train loss 0.213 acc 0.9335 | val acc 0.9383 | lr 0.00010 | 648s
+ep  29/30 | train loss 0.208 acc 0.9348 | val acc 0.9381 | lr 0.00010 | 670s
+ep  30/30 | train loss 0.209 acc 0.9346 | val acc 0.9417 | lr 0.00010 | 693s *best*
+TEST accuracy (best-val checkpoint): 0.9362
+       clean: 0.9388
+   seen_20dB: 0.9155
+   seen_10dB: 0.8799
+    seen_5dB: 0.8239
+    seen_0dB: 0.7097
+ unseen_20dB: 0.9261
+ unseen_10dB: 0.8910
+  unseen_5dB: 0.8431
+  unseen_0dB: 0.7195
+
+=== [9/9] dscnn noise-trained seed 2
+dscnn [pairs]: 23,260 params | epochs 30 batch 100 lam 1.0 | cuda
+ep  1/30 | train loss 2.164 acc 0.2774 | val(noisy) acc 0.4609 | lr 0.00050 | 144s *best*
+ep  2/30 | train loss 1.451 acc 0.5642 | val(noisy) acc 0.6545 | lr 0.00050 | 175s *best*
+ep  3/30 | train loss 1.060 acc 0.6970 | val(noisy) acc 0.7333 | lr 0.00050 | 206s *best*
+ep  4/30 | train loss 0.833 acc 0.7610 | val(noisy) acc 0.7812 | lr 0.00050 | 238s *best*
+ep  5/30 | train loss 0.694 acc 0.7962 | val(noisy) acc 0.8303 | lr 0.00050 | 270s *best*
+ep  6/30 | train loss 0.601 acc 0.8215 | val(noisy) acc 0.8253 | lr 0.00050 | 303s
+ep  7/30 | train loss 0.544 acc 0.8346 | val(noisy) acc 0.8542 | lr 0.00050 | 335s *best*
+ep  8/30 | train loss 0.494 acc 0.8481 | val(noisy) acc 0.8645 | lr 0.00050 | 368s *best*
+ep  9/30 | train loss 0.464 acc 0.8549 | val(noisy) acc 0.8391 | lr 0.00050 | 400s
+ep 10/30 | train loss 0.433 acc 0.8659 | val(noisy) acc 0.8681 | lr 0.00050 | 433s *best*
+ep 11/30 | train loss 0.411 acc 0.8690 | val(noisy) acc 0.8803 | lr 0.00050 | 466s *best*
+ep 12/30 | train loss 0.398 acc 0.8740 | val(noisy) acc 0.8859 | lr 0.00050 | 504s *best*
+ep 13/30 | train loss 0.383 acc 0.8782 | val(noisy) acc 0.8913 | lr 0.00050 | 537s *best*
+ep 14/30 | train loss 0.367 acc 0.8825 | val(noisy) acc 0.8917 | lr 0.00050 | 572s *best*
+ep 15/30 | train loss 0.354 acc 0.8853 | val(noisy) acc 0.8944 | lr 0.00050 | 602s *best*
+ep 16/30 | train loss 0.335 acc 0.8927 | val(noisy) acc 0.9034 | lr 0.00010 | 633s *best*
+ep 17/30 | train loss 0.326 acc 0.8937 | val(noisy) acc 0.9030 | lr 0.00010 | 665s
+ep 18/30 | train loss 0.323 acc 0.8962 | val(noisy) acc 0.9061 | lr 0.00010 | 696s *best*
+ep 19/30 | train loss 0.316 acc 0.8985 | val(noisy) acc 0.9048 | lr 0.00010 | 727s
+ep 20/30 | train loss 0.320 acc 0.8965 | val(noisy) acc 0.9046 | lr 0.00010 | 759s
+ep 21/30 | train loss 0.314 acc 0.8990 | val(noisy) acc 0.9061 | lr 0.00010 | 790s
+ep 22/30 | train loss 0.317 acc 0.8987 | val(noisy) acc 0.9068 | lr 0.00010 | 821s *best*
+ep 23/30 | train loss 0.312 acc 0.9002 | val(noisy) acc 0.9068 | lr 0.00010 | 852s
+ep 24/30 | train loss 0.314 acc 0.8994 | val(noisy) acc 0.9037 | lr 0.00010 | 884s
+ep 25/30 | train loss 0.309 acc 0.9007 | val(noisy) acc 0.9082 | lr 0.00010 | 915s *best*
+ep 26/30 | train loss 0.308 acc 0.9005 | val(noisy) acc 0.9084 | lr 0.00010 | 947s *best*
+ep 27/30 | train loss 0.304 acc 0.9019 | val(noisy) acc 0.9070 | lr 0.00010 | 978s
+ep 28/30 | train loss 0.305 acc 0.9006 | val(noisy) acc 0.9075 | lr 0.00010 | 1009s
+ep 29/30 | train loss 0.304 acc 0.9021 | val(noisy) acc 0.9034 | lr 0.00010 | 1040s
+ep 30/30 | train loss 0.300 acc 0.9034 | val(noisy) acc 0.9079 | lr 0.00010 | 1072s
+saved checkpoints\dscnn_pairs_seed2.pt 
+       clean: 0.9225
+   seen_20dB: 0.9280
+   seen_10dB: 0.9098
+    seen_5dB: 0.8895
+    seen_0dB: 0.8318
+ unseen_20dB: 0.9086
+ unseen_10dB: 0.8691
+  unseen_5dB: 0.8382
+  unseen_0dB: 0.7793
+
+Test accuracy (%), mean +/- standard deviation over seeds
+
+res8 original (3 seeds)
+         clean:  96.18 +/- 0.14
+     seen_20dB:  94.86 +/- 0.11
+     seen_10dB:  92.54 +/- 0.36
+      seen_5dB:  89.57 +/- 0.36
+      seen_0dB:  80.58 +/- 0.13
+   unseen_20dB:  95.16 +/- 0.05
+   unseen_10dB:  93.20 +/- 0.20
+    unseen_5dB:  90.21 +/- 0.23
+    unseen_0dB:  82.40 +/- 0.42
+
+res8 noise-trained (3 seeds)
+         clean:  95.31 +/- 0.26
+     seen_20dB:  95.07 +/- 0.19
+     seen_10dB:  93.68 +/- 0.20
+      seen_5dB:  91.97 +/- 0.27
+      seen_0dB:  88.45 +/- 0.45
+   unseen_20dB:  94.68 +/- 0.26
+   unseen_10dB:  93.27 +/- 0.33
+    unseen_5dB:  91.51 +/- 0.47
+    unseen_0dB:  87.88 +/- 0.58
+
+dscnn original (3 seeds)
+         clean:  94.09 +/- 0.32
+     seen_20dB:  91.62 +/- 0.39
+     seen_10dB:  87.59 +/- 0.68
+      seen_5dB:  82.23 +/- 1.03
+      seen_0dB:  70.04 +/- 1.98
+   unseen_20dB:  92.60 +/- 0.06
+   unseen_10dB:  89.26 +/- 0.36
+    unseen_5dB:  84.31 +/- 1.56
+    unseen_0dB:  72.15 +/- 4.00
+
+dscnn noise-trained (3 seeds)
+         clean:  92.62 +/- 0.44
+     seen_20dB:  92.85 +/- 0.16
+     seen_10dB:  91.00 +/- 0.05
+      seen_5dB:  88.67 +/- 0.38
+      seen_0dB:  83.37 +/- 0.37
+   unseen_20dB:  91.69 +/- 0.75
+   unseen_10dB:  88.78 +/- 1.63
+    unseen_5dB:  85.73 +/- 1.65
+    unseen_0dB:  79.59 +/- 1.46
+
+Saved results\summary.csv
